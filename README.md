@@ -29,5 +29,5 @@ a simple doodle app for android made with jetpack compose
 - [StrokeCap reference](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/StrokeCap)
 - [StrokeJoin reference](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/StrokeJoin)
 
-## Acknlowedgements
+## Acknowledgements
 - Built with help from Claude Opus 5.5
