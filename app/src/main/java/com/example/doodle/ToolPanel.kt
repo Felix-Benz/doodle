@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -15,6 +16,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -52,6 +54,8 @@ fun ToolPanel(
     onBrushSizeChange: (Float) -> Unit,
     brushColor: Color,
     onBrushColorChange: (Color) -> Unit,
+    canUndo: Boolean,
+    onUndo: () -> Unit,
     onClear: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -80,8 +84,14 @@ fun ToolPanel(
             }
 
             Spacer(modifier = Modifier.height(16.dp))
-            Button(onClick = onClear) {
-                Text("Clear canvas")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // Secondary action, so it uses the outlined style.
+                OutlinedButton(onClick = onUndo, enabled = canUndo) {
+                    Text("Undo")
+                }
+                Button(onClick = onClear) {
+                    Text("Clear canvas")
+                }
             }
         }
     }
@@ -117,6 +127,8 @@ fun PreviewToolPanel() {
             onBrushSizeChange = {},
             brushColor = Color.Black,
             onBrushColorChange = {},
+            canUndo = true,
+            onUndo = {},
             onClear = {},
         )
     }

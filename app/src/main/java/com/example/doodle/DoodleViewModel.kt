@@ -1,5 +1,6 @@
 package com.example.doodle
 
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -23,6 +24,10 @@ class DoodleViewModel : ViewModel() {
 
     // Expose a read-only view; only the functions below can change the lines.
     val lines: List<Line> = _lines
+
+    // The lines change on every drag event, but this only flips between true
+    // and false. derivedStateOf makes readers recompose only when it flips.
+    val canUndo by derivedStateOf { _lines.isNotEmpty() }
 
     /** Color used for new lines. */
     var brushColor by mutableStateOf(Color.Black)
@@ -49,6 +54,13 @@ class DoodleViewModel : ViewModel() {
     fun extendLine(point: Offset) {
         val last = _lines.lastOrNull() ?: return
         _lines[_lines.lastIndex] = last.copy(points = last.points + point)
+    }
+
+    /** Removes the most recently drawn line, if there is one. */
+    fun undo() {
+        if (_lines.isNotEmpty()) {
+            _lines.removeAt(_lines.lastIndex)
+        }
     }
 
     /** Removes every line from the canvas. */

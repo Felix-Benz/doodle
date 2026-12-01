@@ -39,6 +39,8 @@ fun DoodleApp(doodleViewModel: DoodleViewModel = viewModel()) {
                 onBrushSizeChange = doodleViewModel::updateBrushSize,
                 brushColor = doodleViewModel.brushColor,
                 onBrushColorChange = doodleViewModel::updateBrushColor,
+                canUndo = doodleViewModel.canUndo,
+                onUndo = doodleViewModel::undo,
                 onClear = doodleViewModel::clearCanvas,
                 modifier = Modifier.fillMaxWidth(),
             )
