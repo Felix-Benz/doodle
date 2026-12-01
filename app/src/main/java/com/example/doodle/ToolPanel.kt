@@ -31,7 +31,6 @@ import androidx.compose.ui.unit.dp
 import com.example.doodle.ui.theme.DoodleTheme
 import kotlin.math.roundToInt
 
-/** The colors the user can pick from. */
 val BrushColors = listOf(
     Color.Black,
     Color.Gray,
@@ -45,11 +44,6 @@ val BrushColors = listOf(
     Color(0xFF6D4C41), // brown
 )
 
-/**
- * Controls for the brush size, brush color and clearing the canvas.
- * Stateless: it shows the values it is given and reports changes through
- * the callbacks.
- */
 @Composable
 fun ToolPanel(
     brushSize: Float,
@@ -81,7 +75,7 @@ fun ToolPanel(
                 items(BrushColors) { color ->
                     ColorSwatch(
                         color = color,
-                        // While erasing, no color is highlighted.
+                        // nothing gets highlighted while the eraser is on
                         selected = !isErasing && color == brushColor,
                         onClick = { onBrushColorChange(color) },
                     )
@@ -93,13 +87,12 @@ fun ToolPanel(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                // A filter chip can be selected or deselected, so it works as an on/off toggle.
+                // filter chips can be selected and deselected so it works as an on off switch
                 FilterChip(
                     selected = isErasing,
                     onClick = { onErasingChange(!isErasing) },
                     label = { Text("Eraser") },
                 )
-                // Secondary action, so it uses the outlined style.
                 OutlinedButton(onClick = onUndo, enabled = canUndo) {
                     Text("Undo")
                 }
@@ -111,7 +104,6 @@ fun ToolPanel(
     }
 }
 
-/** A round color button. The selected color gets a thick outline. */
 @Composable
 fun ColorSwatch(
     color: Color,

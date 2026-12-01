@@ -26,10 +26,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-/**
- * The screen-level composable. It gets the ViewModel and passes state down
- * and events up to the stateless composables below it.
- */
+// grabs the viewmodel and wires everything up so state goes down and events come back up
 @Composable
 fun DoodleApp(doodleViewModel: DoodleViewModel = viewModel()) {
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
@@ -46,7 +43,7 @@ fun DoodleApp(doodleViewModel: DoodleViewModel = viewModel()) {
                 onClear = doodleViewModel::clearCanvas,
                 modifier = Modifier.fillMaxWidth(),
             )
-            // Fills the rest of the screen below the tool panel.
+            // fillMaxSize here just takes whatever space is left under the panel
             DrawingCanvas(
                 lines = doodleViewModel.lines,
                 onStartLine = doodleViewModel::startLine,

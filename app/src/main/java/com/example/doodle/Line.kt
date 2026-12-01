@@ -4,14 +4,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 
-/**
- * One line drawn by the user, from the moment their finger touches the canvas
- * until it is lifted.
- *
- * This class is immutable: adding a point creates a new Line with copy().
- * Compose can't observe changes inside a mutable object, so we replace the
- * whole Line in an observable list instead.
- */
+// one stroke of your finger from when it touches down til you lift it up
+// its immutable on purpose bc compose cant see changes inside a mutable object
+// so we just swap in a whole new line with copy() every time a point gets added
 data class Line(
     val points: List<Offset>,
     val color: Color,

@@ -20,13 +20,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.doodle.ui.theme.DoodleTheme
 
-/** Background color of the canvas. The eraser draws with this color. */
+// the eraser paints with this so it has to match the background
 val CanvasColor = Color.White
 
-/**
- * The drawing surface. It is stateless: it draws the [lines] it is given and
- * reports touches through [onStartLine] and [onExtendLine].
- */
 @Composable
 fun DrawingCanvas(
     lines: List<Line>,
@@ -36,11 +32,10 @@ fun DrawingCanvas(
 ) {
     Canvas(
         modifier = modifier
-            // Don't let lines draw outside the canvas area.
+            // drags keep going even off the edge so this stops lines from spilling over the tool panel
             .clip(RectangleShape)
             .background(CanvasColor)
-            // A tap leaves a dot. Taps and drags each get their own
-            // pointerInput, because one detector blocks any that follow it.
+            // taps and drags need their own pointerInputs bc one detector blocks anything after it
             .pointerInput(onStartLine) {
                 detectTapGestures { offset -> onStartLine(offset) }
             }
@@ -54,8 +49,7 @@ fun DrawingCanvas(
                 )
             }
     ) {
-        // The lines are read here, in the drawing phase, so adding a point
-        // only redraws the canvas instead of recomposing.
+        // reading lines here in the draw phase means a new point just redraws the canvas and doesnt recompose
         lines.forEach { line ->
             val widthPx = line.width.toPx()
             if (line.points.size == 1) {
@@ -67,7 +61,7 @@ fun DrawingCanvas(
                 drawPath(
                     path = path,
                     color = line.color,
-                    // Round caps and joins keep thick lines smooth at corners.
+                    // round ends and corners or else thick lines look jagged
                     style = Stroke(width = widthPx, cap = StrokeCap.Round, join = StrokeJoin.Round),
                 )
             }
