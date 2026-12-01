@@ -15,12 +15,14 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -54,6 +56,8 @@ fun ToolPanel(
     onBrushSizeChange: (Float) -> Unit,
     brushColor: Color,
     onBrushColorChange: (Color) -> Unit,
+    isErasing: Boolean,
+    onErasingChange: (Boolean) -> Unit,
     canUndo: Boolean,
     onUndo: () -> Unit,
     onClear: () -> Unit,
@@ -77,14 +81,24 @@ fun ToolPanel(
                 items(BrushColors) { color ->
                     ColorSwatch(
                         color = color,
-                        selected = color == brushColor,
+                        // While erasing, no color is highlighted.
+                        selected = !isErasing && color == brushColor,
                         onClick = { onBrushColorChange(color) },
                     )
                 }
             }
 
             Spacer(modifier = Modifier.height(16.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                // A filter chip can be selected or deselected, so it works as an on/off toggle.
+                FilterChip(
+                    selected = isErasing,
+                    onClick = { onErasingChange(!isErasing) },
+                    label = { Text("Eraser") },
+                )
                 // Secondary action, so it uses the outlined style.
                 OutlinedButton(onClick = onUndo, enabled = canUndo) {
                     Text("Undo")
@@ -127,6 +141,8 @@ fun PreviewToolPanel() {
             onBrushSizeChange = {},
             brushColor = Color.Black,
             onBrushColorChange = {},
+            isErasing = false,
+            onErasingChange = {},
             canUndo = true,
             onUndo = {},
             onClear = {},

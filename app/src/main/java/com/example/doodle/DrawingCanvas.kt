@@ -20,6 +20,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.doodle.ui.theme.DoodleTheme
 
+/** Background color of the canvas. The eraser draws with this color. */
+val CanvasColor = Color.White
+
 /**
  * The drawing surface. It is stateless: it draws the [lines] it is given and
  * reports touches through [onStartLine] and [onExtendLine].
@@ -35,7 +38,7 @@ fun DrawingCanvas(
         modifier = modifier
             // Don't let lines draw outside the canvas area.
             .clip(RectangleShape)
-            .background(Color.White)
+            .background(CanvasColor)
             // A tap leaves a dot. Taps and drags each get their own
             // pointerInput, because one detector blocks any that follow it.
             .pointerInput(onStartLine) {

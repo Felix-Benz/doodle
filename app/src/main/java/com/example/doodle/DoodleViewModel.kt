@@ -37,8 +37,18 @@ class DoodleViewModel : ViewModel() {
     var brushSize by mutableFloatStateOf(8f)
         private set
 
+    /** When true, new lines are drawn in the canvas color, so they erase. */
+    var isErasing by mutableStateOf(false)
+        private set
+
     fun updateBrushColor(color: Color) {
         brushColor = color
+        // Picking a color means the user wants to draw again.
+        isErasing = false
+    }
+
+    fun updateErasing(erasing: Boolean) {
+        isErasing = erasing
     }
 
     fun updateBrushSize(size: Float) {
@@ -47,7 +57,8 @@ class DoodleViewModel : ViewModel() {
 
     /** Starts a new line at [point]. A tap on its own produces a single dot. */
     fun startLine(point: Offset) {
-        _lines.add(Line(points = listOf(point), color = brushColor, width = brushSize.dp))
+        val color = if (isErasing) CanvasColor else brushColor
+        _lines.add(Line(points = listOf(point), color = color, width = brushSize.dp))
     }
 
     /** Adds [point] to the end of the line currently being drawn. */
