@@ -7,10 +7,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.doodle.ui.theme.DoodleTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,29 +18,26 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             DoodleTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                DoodleApp()
             }
         }
     }
 }
 
+/**
+ * The screen-level composable. It gets the ViewModel and passes state down
+ * and events up to the stateless composables below it.
+ */
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    DoodleTheme {
-        Greeting("Android")
+fun DoodleApp(doodleViewModel: DoodleViewModel = viewModel()) {
+    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+        DrawingCanvas(
+            lines = doodleViewModel.lines,
+            onStartLine = doodleViewModel::startLine,
+            onExtendLine = doodleViewModel::extendLine,
+            modifier = Modifier
+                .padding(innerPadding)
+                .fillMaxSize(),
+        )
     }
 }
