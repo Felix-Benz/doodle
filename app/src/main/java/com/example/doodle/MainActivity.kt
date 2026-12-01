@@ -4,7 +4,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -31,13 +33,22 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun DoodleApp(doodleViewModel: DoodleViewModel = viewModel()) {
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-        DrawingCanvas(
-            lines = doodleViewModel.lines,
-            onStartLine = doodleViewModel::startLine,
-            onExtendLine = doodleViewModel::extendLine,
-            modifier = Modifier
-                .padding(innerPadding)
-                .fillMaxSize(),
-        )
+        Column(modifier = Modifier.padding(innerPadding)) {
+            ToolPanel(
+                brushSize = doodleViewModel.brushSize,
+                onBrushSizeChange = doodleViewModel::updateBrushSize,
+                brushColor = doodleViewModel.brushColor,
+                onBrushColorChange = doodleViewModel::updateBrushColor,
+                onClear = doodleViewModel::clearCanvas,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            // Fills the rest of the screen below the tool panel.
+            DrawingCanvas(
+                lines = doodleViewModel.lines,
+                onStartLine = doodleViewModel::startLine,
+                onExtendLine = doodleViewModel::extendLine,
+                modifier = Modifier.fillMaxSize(),
+            )
+        }
     }
 }
