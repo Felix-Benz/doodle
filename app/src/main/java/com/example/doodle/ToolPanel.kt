@@ -10,15 +10,14 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,23 +25,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.doodle.ui.theme.DoodleTheme
 import kotlin.math.roundToInt
-
-val BrushColors = listOf(
-    Color.Black,
-    Color.Gray,
-    Color(0xFFE53935), // red
-    Color(0xFFFB8C00), // orange
-    Color(0xFFFDD835), // yellow
-    Color(0xFF43A047), // green
-    Color(0xFF1E88E5), // blue
-    Color(0xFF8E24AA), // purple
-    Color(0xFFD81B60), // pink
-    Color(0xFF6D4C41), // brown
-)
 
 @Composable
 fun ToolPanel(
@@ -71,16 +58,10 @@ fun ToolPanel(
 
             Text(text = "Brush color", style = MaterialTheme.typography.titleSmall)
             Spacer(modifier = Modifier.height(8.dp))
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(BrushColors) { color ->
-                    ColorSwatch(
-                        color = color,
-                        // nothing gets highlighted while the eraser is on
-                        selected = !isErasing && color == brushColor,
-                        onClick = { onBrushColorChange(color) },
-                    )
-                }
-            }
+            RgbColorPicker(
+                color = brushColor,
+                onColorChange = onBrushColorChange,
+            )
 
             Spacer(modifier = Modifier.height(16.dp))
             Row(
@@ -105,23 +86,69 @@ fun ToolPanel(
 }
 
 @Composable
-fun ColorSwatch(
+fun RgbColorPicker(
     color: Color,
-    selected: Boolean,
-    onClick: () -> Unit,
+    onColorChange: (Color) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    Box(
-        modifier = Modifier
-            .size(40.dp)
-            .clip(CircleShape)
-            .background(color)
-            .border(
-                width = if (selected) 4.dp else 1.dp,
-                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
-                shape = CircleShape,
+    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            modifier = Modifier
+                .size(48.dp)
+                .clip(CircleShape)
+                .background(color)
+                // outline so white still shows up against the panel
+                .border(width = 1.dp, color = MaterialTheme.colorScheme.outline, shape = CircleShape)
+        )
+        Spacer(modifier = Modifier.width(16.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            // copy() swaps out one channel and keeps the other two the same
+            ColorChannelSlider(
+                label = "R",
+                value = color.red,
+                tint = Color.Red,
+                onValueChange = { onColorChange(color.copy(red = it)) },
             )
-            .selectable(selected = selected, onClick = onClick)
-    )
+            ColorChannelSlider(
+                label = "G",
+                value = color.green,
+                tint = Color.Green,
+                onValueChange = { onColorChange(color.copy(green = it)) },
+            )
+            ColorChannelSlider(
+                label = "B",
+                value = color.blue,
+                tint = Color.Blue,
+                onValueChange = { onColorChange(color.copy(blue = it)) },
+            )
+        }
+    }
+}
+
+// compose colors store each channel as 0 to 1 but people know rgb as 0 to 255
+// so the slider works in floats and only the label gets converted
+@Composable
+fun ColorChannelSlider(
+    label: String,
+    value: Float,
+    tint: Color,
+    onValueChange: (Float) -> Unit,
+) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(text = label, modifier = Modifier.width(16.dp))
+        Slider(
+            value = value,
+            onValueChange = onValueChange,
+            colors = SliderDefaults.colors(thumbColor = tint, activeTrackColor = tint),
+            modifier = Modifier.weight(1f),
+        )
+        // fixed width so the slider doesnt jump around when the number goes from 1 to 3 digits
+        Text(
+            text = (value * 255).roundToInt().toString(),
+            textAlign = TextAlign.End,
+            modifier = Modifier.width(36.dp),
+        )
+    }
 }
 
 @Preview
@@ -131,7 +158,7 @@ fun PreviewToolPanel() {
         ToolPanel(
             brushSize = 8f,
             onBrushSizeChange = {},
-            brushColor = Color.Black,
+            brushColor = Color(0xFF1E88E5),
             onBrushColorChange = {},
             isErasing = false,
             onErasingChange = {},
