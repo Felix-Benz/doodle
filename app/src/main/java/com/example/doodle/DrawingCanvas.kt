@@ -49,7 +49,6 @@ fun DrawingCanvas(
                 )
             }
     ) {
-        // reading lines here in the draw phase means a new point just redraws the canvas and doesnt recompose
         lines.forEach { line ->
             val widthPx = line.width.toPx()
             if (line.points.size == 1) {
@@ -61,7 +60,6 @@ fun DrawingCanvas(
                 drawPath(
                     path = path,
                     color = line.color,
-                    // round ends and corners or else thick lines look jagged
                     style = Stroke(width = widthPx, cap = StrokeCap.Round, join = StrokeJoin.Round),
                 )
             }

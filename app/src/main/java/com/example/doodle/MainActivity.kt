@@ -26,7 +26,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-// grabs the viewmodel and wires everything up so state goes down and events come back up
 @Composable
 fun DoodleApp(doodleViewModel: DoodleViewModel = viewModel()) {
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
@@ -44,7 +43,6 @@ fun DoodleApp(doodleViewModel: DoodleViewModel = viewModel()) {
                 onClear = doodleViewModel::clearCanvas,
                 modifier = Modifier.fillMaxWidth(),
             )
-            // fillMaxSize here just takes whatever space is left under the panel
             DrawingCanvas(
                 lines = doodleViewModel.lines,
                 onStartLine = doodleViewModel::startLine,

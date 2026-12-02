@@ -72,7 +72,6 @@ fun ToolPanel(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                // filter chips can be selected and deselected so it works as an on off switch
                 FilterChip(
                     selected = isErasing,
                     onClick = { onErasingChange(!isErasing) },
@@ -101,12 +100,10 @@ fun RgbColorPicker(
                 .size(48.dp)
                 .clip(CircleShape)
                 .background(color)
-                // outline so white still shows up against the panel
                 .border(width = 1.dp, color = MaterialTheme.colorScheme.outline, shape = CircleShape)
         )
         Spacer(modifier = Modifier.width(16.dp))
         Column(modifier = Modifier.weight(1f)) {
-            // copy() swaps out one channel and keeps the other two the same
             ColorChannelSlider(
                 label = "R",
                 value = color.red,
@@ -153,8 +150,6 @@ fun RecentColors(
     }
 }
 
-// compose colors store each channel as 0 to 1 but people know rgb as 0 to 255
-// so the slider works in floats and only the label gets converted
 @Composable
 fun ColorChannelSlider(
     label: String,
@@ -170,7 +165,6 @@ fun ColorChannelSlider(
             colors = SliderDefaults.colors(thumbColor = tint, activeTrackColor = tint),
             modifier = Modifier.weight(1f),
         )
-        // fixed width so the slider doesnt jump around when the number goes from 1 to 3 digits
         Text(
             text = (value * 255).roundToInt().toString(),
             textAlign = TextAlign.End,
