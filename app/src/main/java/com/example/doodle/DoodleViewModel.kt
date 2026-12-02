@@ -25,6 +25,10 @@ class DoodleViewModel : ViewModel() {
     // derivedStateOf makes it only recompose when it actually flips
     val canUndo by derivedStateOf { _lines.isNotEmpty() }
 
+    // newest first so the color you just used is always on the left
+    private val _recentColors = mutableStateListOf<Color>()
+    val recentColors: List<Color> = _recentColors
+
     var brushColor by mutableStateOf(Color.Black)
         private set
 
@@ -53,6 +57,17 @@ class DoodleViewModel : ViewModel() {
     fun startLine(point: Offset) {
         val color = if (isErasing) CanvasColor else brushColor
         _lines.add(Line(points = listOf(point), color = color, width = brushSize.dp))
+        // only colors you actually drew with count so just dragging the sliders around doesnt fill it up
+        if (!isErasing) rememberColor(brushColor)
+    }
+
+    private fun rememberColor(color: Color) {
+        // move it to the front instead of adding it again so the same color never shows up twice
+        _recentColors.remove(color)
+        _recentColors.add(0, color)
+        if (_recentColors.size > MAX_RECENT_COLORS) {
+            _recentColors.removeAt(_recentColors.lastIndex)
+        }
     }
 
     fun extendLine(point: Offset) {
@@ -70,3 +85,6 @@ class DoodleViewModel : ViewModel() {
         _lines.clear()
     }
 }
+
+// six little circles still fit on one row on a small phone
+private const val MAX_RECENT_COLORS = 6

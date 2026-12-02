@@ -36,6 +36,7 @@ fun DoodleApp(doodleViewModel: DoodleViewModel = viewModel()) {
                 onBrushSizeChange = doodleViewModel::updateBrushSize,
                 brushColor = doodleViewModel.brushColor,
                 onBrushColorChange = doodleViewModel::updateBrushColor,
+                recentColors = doodleViewModel.recentColors,
                 isErasing = doodleViewModel.isErasing,
                 onErasingChange = doodleViewModel::updateErasing,
                 canUndo = doodleViewModel.canUndo,

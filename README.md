@@ -14,6 +14,7 @@ a simple doodle app for android made with jetpack compose
 - [compose tutorial](https://developer.android.com/develop/ui/compose/tutorial)
 - [understand gestures](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/understand-gestures)
 - [drag swipe and fling](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/drag-swipe-fling)
+- [tap and press](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press)
 - [compose phases](https://developer.android.com/develop/ui/compose/phases)
 - [lists and grids](https://developer.android.com/develop/ui/compose/lists)
 - [graphics in compose](https://developer.android.com/develop/ui/compose/graphics/draw/overview)

@@ -2,6 +2,7 @@ package com.example.doodle
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,6 +38,7 @@ fun ToolPanel(
     onBrushSizeChange: (Float) -> Unit,
     brushColor: Color,
     onBrushColorChange: (Color) -> Unit,
+    recentColors: List<Color>,
     isErasing: Boolean,
     onErasingChange: (Boolean) -> Unit,
     canUndo: Boolean,
@@ -62,6 +64,8 @@ fun ToolPanel(
                 color = brushColor,
                 onColorChange = onBrushColorChange,
             )
+            Spacer(modifier = Modifier.height(8.dp))
+            RecentColors(colors = recentColors, onColorClick = onBrushColorChange)
 
             Spacer(modifier = Modifier.height(16.dp))
             Row(
@@ -125,6 +129,30 @@ fun RgbColorPicker(
     }
 }
 
+@Composable
+fun RecentColors(
+    colors: List<Color>,
+    onColorClick: (Color) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    // fixed height even when its empty or else the canvas jumps down mid stroke the first time a color shows up
+    Row(
+        modifier = modifier.height(32.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        colors.forEach { color ->
+            Box(
+                modifier = Modifier
+                    .size(32.dp)
+                    .clip(CircleShape)
+                    .background(color)
+                    .border(width = 1.dp, color = MaterialTheme.colorScheme.outline, shape = CircleShape)
+                    .clickable { onColorClick(color) }
+            )
+        }
+    }
+}
+
 // compose colors store each channel as 0 to 1 but people know rgb as 0 to 255
 // so the slider works in floats and only the label gets converted
 @Composable
@@ -160,6 +188,7 @@ fun PreviewToolPanel() {
             onBrushSizeChange = {},
             brushColor = Color(0xFF1E88E5),
             onBrushColorChange = {},
+            recentColors = listOf(Color(0xFF1E88E5), Color.Black, Color(0xFFE53935)),
             isErasing = false,
             onErasingChange = {},
             canUndo = true,
